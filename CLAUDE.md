@@ -6,6 +6,15 @@ Shared UI component library for M²S² Engineering Group, published to npm as
 `@m2s2/ng-lib`) and potentially other frontends in the future, which is why
 this repo exists separately rather than living inside the platform repo.
 
+## M2S2 Ecosystem
+
+This repo is one piece of a larger set: `m2s2-platform` (the main consumer), `m2s2-cli`
+(scaffolds new projects pre-wired with this design system), and `m2s2-cdk-constructs` (a separate
+CDK construct library, unrelated to this repo). Each repo stays independently versioned/cloneable
+with its own CI/CD and GitHub visibility; they're checked out together as git submodules of
+`m2s2-ecosystem` purely for side-by-side editing. Full cross-repo map:
+`~/projects/m2s2-ecosystem/CLAUDE.md`.
+
 ## Layout
 
 npm workspaces + Turborepo monorepo, `packages/`:
