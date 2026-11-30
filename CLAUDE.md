@@ -13,7 +13,8 @@ This repo is one piece of a larger set: `m2s2-platform` (the main consumer), `m2
 CDK construct library, unrelated to this repo). Each repo stays independently versioned/cloneable
 with its own CI/CD and GitHub visibility; they're checked out together as git submodules of
 `m2s2-ecosystem` purely for side-by-side editing. Full cross-repo map:
-`~/projects/m2s2-ecosystem/CLAUDE.md`.
+`~/projects/m2s2-ecosystem/CLAUDE.md`. Commit messages follow the Conventional Commits spec
+documented in `m2s2-ecosystem/CLAUDE.md`.
 
 ## Layout
 
