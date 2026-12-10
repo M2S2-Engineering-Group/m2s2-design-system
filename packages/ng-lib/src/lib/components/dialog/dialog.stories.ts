@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/angular";
-import { Component, inject } from "@angular/core";
+import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
 import { applicationConfig } from "@storybook/angular";
 import { provideAnimationsAsync } from "@angular/platform-browser/animations/async";
 import { M2S2DialogService } from "../../services/dialog/dialog.service";
@@ -77,6 +77,7 @@ import { M2S2DialogData } from "../../models/dialog/dialog.model";
       }
     `,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 class DialogDemoComponent {

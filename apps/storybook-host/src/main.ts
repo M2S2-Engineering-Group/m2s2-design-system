@@ -1,7 +1,8 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
-@Component({ selector: 'app-root', standalone: true, template: '' })
+@Component({ selector: 'app-root', standalone: true, changeDetection: ChangeDetectionStrategy.Eager,
+ template: '' })
 class AppComponent {}
 
 bootstrapApplication(AppComponent);

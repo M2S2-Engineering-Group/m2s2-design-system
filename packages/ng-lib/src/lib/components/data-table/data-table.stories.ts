@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/angular";
-import { Component, signal, computed } from "@angular/core";
+import { Component, signal, computed, ChangeDetectionStrategy } from "@angular/core";
 import { DataTableComponent } from "./data-table.component";
 import { ResizableColDirective } from "../../directives/resizable-col/resizable-col.directive";
 import { ColumnDef } from "../../models/data-table/data-table.model";
@@ -143,6 +143,7 @@ const COLUMN_DEFS: ColumnDef[] = [
       }
     `,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <m2s2-data-table
       [columnDefs]="columnDefs"

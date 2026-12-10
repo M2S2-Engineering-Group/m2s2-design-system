@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
 import { NgComponentOutlet } from "@angular/common";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { NgM2S2PanelData, DialogAction } from "../../models/panel/panel.model";
@@ -8,6 +8,7 @@ import { NgM2S2PanelData, DialogAction } from "../../models/panel/panel.model";
   templateUrl: "./panel.component.html",
   styleUrls: ["./panel.component.scss"],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NgComponentOutlet],
 })
 export class M2S2PanelComponent {

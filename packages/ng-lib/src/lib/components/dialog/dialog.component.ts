@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { M2S2DialogData, DialogAction } from "../../models/dialog/dialog.model";
 
@@ -6,6 +6,7 @@ import { M2S2DialogData, DialogAction } from "../../models/dialog/dialog.model";
   selector: "m2s2-dialog",
   templateUrl: "./dialog.component.html",
   styleUrls: ["./dialog.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class M2S2DialogComponent {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/angular";
-import { Component, signal } from "@angular/core";
+import { Component, signal, ChangeDetectionStrategy } from "@angular/core";
 import { LoadingDirective } from "./loading.directive";
 
 // ── Shared demo styles ────────────────────────────────────────────────────────
@@ -26,6 +26,7 @@ const DEMO_STYLES = `
   standalone: true,
   imports: [LoadingDirective],
   styles: [DEMO_STYLES],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="demo">
       <div class="demo-col">
@@ -78,6 +79,7 @@ class InteractiveDemoComponent {
   standalone: true,
   imports: [LoadingDirective],
   styles: [DEMO_STYLES],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="demo">
       <div class="demo-col">

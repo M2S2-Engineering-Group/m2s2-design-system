@@ -5,6 +5,7 @@ import {
   inject,
   Input,
   OnDestroy,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
 import { MatToolbarModule } from "@angular/material/toolbar";
@@ -24,6 +25,7 @@ import { M2S2_AUTH_PROVIDER } from "../../services/auth/auth.provider";
   templateUrl: "./navbar.component.html",
   styleUrls: ["./navbar.component.scss"],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RouterLink,
     RouterLinkActive,

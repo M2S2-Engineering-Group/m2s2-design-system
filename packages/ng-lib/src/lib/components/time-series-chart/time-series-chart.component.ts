@@ -8,6 +8,7 @@ import {
   inject,
   input,
   viewChild,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { Chart } from "chart.js/auto";
 import { buildTimeSeriesChartConfig } from "@m2s2/utils";
@@ -17,6 +18,7 @@ import { TimeSeriesPoint } from "../../models/chart";
   selector: "m2s2-time-series-chart",
   templateUrl: "./time-series-chart.component.html",
   styleUrls: ["./time-series-chart.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class TimeSeriesChartComponent {

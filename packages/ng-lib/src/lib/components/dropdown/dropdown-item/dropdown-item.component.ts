@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input, ChangeDetectionStrategy } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { MatMenuModule } from "@angular/material/menu";
 import { MatIconModule } from "@angular/material/icon";
@@ -14,6 +14,7 @@ import {
   templateUrl: "./dropdown-item.component.html",
   styleUrls: ["./dropdown-item.component.scss"],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterLink, MatMenuModule, MatIconModule],
 })
 export class DropdownItemComponent {
