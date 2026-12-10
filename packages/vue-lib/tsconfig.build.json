@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "rootDir": "..",
     "types": []
   },
   "exclude": ["src/**/*.test.ts", "src/test", "src/**/*.stories.ts"]
