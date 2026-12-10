@@ -4,6 +4,21 @@ All notable changes to the Angular component library are documented here.
 
 Breaking changes are marked with ⚠️. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 
+# @m2s2/ng-lib [3.0.0](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/ng-lib@2.14.0...@m2s2/ng-lib@3.0.0) (2026-12-10)
+
+
+* feat(ng-lib)!: upgrade to angular 22 ([e849834](https://github.com/M2S2-Engineering-Group/m2s2-design-system/commit/e84983478ab26dd49626b53cc2c2e7f843cd3e75))
+
+
+### BREAKING CHANGES
+
+* @m2s2/ng-lib now requires Angular ^22.0.0 (peer dependencies
+@angular/{animations,cdk,common,core,forms,material,router} raised from ^21 to
+^22). Consumers must upgrade to Angular 22 before taking this release.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01KPAnqrWhsZ4zpiXbnnRVAX
+
 # @m2s2/ng-lib [2.14.0](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/ng-lib@2.13.0...@m2s2/ng-lib@2.14.0) (2026-08-24)
 
 
