@@ -66,6 +66,11 @@
     },
     "read-yaml-file": {
       "js-yaml": "^3.15.2"
+    },
+    "websocket-driver": "^0.8.3",
+    "@npmcli/run-script": {
+      ".": "^11.0.1",
+      "node-gyp": "^13.2.0"
     }
   },
   "devDependencies": {
