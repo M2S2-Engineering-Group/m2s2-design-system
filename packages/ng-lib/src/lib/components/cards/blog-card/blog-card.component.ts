@@ -1,4 +1,4 @@
-import { Component, input } from "@angular/core";
+import { Component, input, ChangeDetectionStrategy } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { formatBlogDate, formatTagLabel } from "@m2s2/utils";
 import { BlogCardConfig } from "../../../models/card/card.model";
@@ -8,6 +8,7 @@ import { BlogCardConfig } from "../../../models/card/card.model";
   templateUrl: "./blog-card.component.html",
   styleUrls: ["./blog-card.component.scss"],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterLink],
 })
 export class BlogCardComponent {

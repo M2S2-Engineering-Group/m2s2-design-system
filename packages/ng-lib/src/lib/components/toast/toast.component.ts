@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from "@angular/core";
+import { Component, computed, input, output, ChangeDetectionStrategy } from "@angular/core";
 import { ToastKind } from "../../models/toast/toast.model";
 
 @Component({
@@ -6,6 +6,7 @@ import { ToastKind } from "../../models/toast/toast.model";
   templateUrl: "./toast.component.html",
   styleUrls: ["./toast.component.scss"],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     "[attr.role]": "role()",
     "[attr.data-kind]": "kind()",

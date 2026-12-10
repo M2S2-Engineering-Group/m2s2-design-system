@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { render, screen } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
@@ -8,6 +8,7 @@ import { ToastComponent } from "./toast.component";
   selector: "m2s2-toast-host",
   standalone: true,
   imports: [ToastComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<m2s2-toast [kind]="kind" (dismiss)="onDismiss()"
     >Publishing…</m2s2-toast
   >`,

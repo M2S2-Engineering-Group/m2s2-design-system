@@ -8,6 +8,7 @@ import {
   inject,
   input,
   viewChild,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { Chart } from "chart.js/auto";
 import { buildRankedBarChartConfig } from "@m2s2/utils";
@@ -17,6 +18,7 @@ import { RankedBarItem } from "../../models/chart";
   selector: "m2s2-ranked-bar-chart",
   templateUrl: "./ranked-bar-chart.component.html",
   styleUrls: ["./ranked-bar-chart.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class RankedBarChartComponent {

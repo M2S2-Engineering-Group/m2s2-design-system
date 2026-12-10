@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/angular";
-import { Component, inject } from "@angular/core";
+import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
 import { applicationConfig } from "@storybook/angular";
 import { provideAnimationsAsync } from "@angular/platform-browser/animations/async";
 import { M2S2PanelService } from "../../services/panel/panel.service";
@@ -38,6 +38,7 @@ import { NgM2S2PanelData } from "../../models/panel/panel.model";
       </label>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .demo-fields {
@@ -150,6 +151,7 @@ class PanelBodyDemoComponent {}
       }
     `,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 class PanelDemoComponent {

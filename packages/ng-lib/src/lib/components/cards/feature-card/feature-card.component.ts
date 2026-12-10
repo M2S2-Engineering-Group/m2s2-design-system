@@ -1,4 +1,4 @@
-import { Component, input } from "@angular/core";
+import { Component, input, ChangeDetectionStrategy } from "@angular/core";
 import { BaseCardComponent } from "../base-card/base-card.component";
 import { FeatureCardConfig } from "../../../models/card/card.model";
 
@@ -8,6 +8,7 @@ import { FeatureCardConfig } from "../../../models/card/card.model";
   styleUrls: ["./feature-card.component.scss"],
   standalone: true,
   imports: [BaseCardComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: { style: "display: contents" },
 })
 export class FeatureCardComponent {
