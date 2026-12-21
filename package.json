@@ -70,7 +70,10 @@
       "node-gyp": "^13.2.0"
     },
     "glob": "^14.0.6",
-    "minimatch@>=7.0.0": "^11.0.10"
+    "minimatch@>=7.0.0": "^11.0.10",
+    "css-select@<5": {
+      "css-what": "^8.1.0"
+    }
   },
   "devDependencies": {
     "@angular-eslint/eslint-plugin": "^22.8.0",
