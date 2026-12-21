@@ -1,8 +1,8 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "rootDir": "..",
+    "rootDir": "./src",
     "types": []
   },
-  "exclude": ["src/**/*.test.ts", "src/test", "src/**/*.stories.ts"]
+  "exclude": ["src/**/*.test.ts", "src/test", "src/**/*.stories.ts", "src/BrandConfigurator.vue"]
 }
