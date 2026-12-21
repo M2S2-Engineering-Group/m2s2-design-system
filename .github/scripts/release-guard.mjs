@@ -35,10 +35,16 @@ export function parsePackageJson(content) {
 }
 
 export function shouldSkipAsPrivate(basePkgJson, headPkgJson) {
-  // Requires private on BOTH sides: a PR can't dodge the check by flipping
-  // `private: true` on, and a package becoming public in this PR must still be
-  // evaluated rather than grandfathered in as exempt.
-  return basePkgJson?.private === true && headPkgJson?.private === true;
+  if (headPkgJson?.private !== true) {
+    // A package becoming public in this PR must still be evaluated, not grandfathered
+    // in as exempt just because it used to be private.
+    return false;
+  }
+  // Head is private. Skip unless this PR is the one making it private: a package with
+  // no base-ref history (brand new, like this repo's own storybook-shared) was never
+  // published and is exempt; an existing package that was public at base is not —
+  // that's the escape hatch a PR could otherwise use to dodge the check.
+  return basePkgJson === undefined || basePkgJson?.private === true;
 }
 
 function readPackageJsonAt(ref, path) {

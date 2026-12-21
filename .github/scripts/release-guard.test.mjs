@@ -69,9 +69,19 @@ test('shouldSkipAsPrivate is true only when both base and head are private', () 
   assert.equal(shouldSkipAsPrivate({ private: true }, { private: true }), true);
 });
 
-test('shouldSkipAsPrivate is false when base was not private, even if the PR makes head private', () => {
+test('shouldSkipAsPrivate is false when an existing public package is flipped to private in this PR', () => {
+  // Catches the escape hatch whether the base package explicitly said private:false
+  // or simply omitted the field (both mean "was public").
   assert.equal(shouldSkipAsPrivate({ private: false }, { private: true }), false);
-  assert.equal(shouldSkipAsPrivate(undefined, { private: true }), false);
+  assert.equal(shouldSkipAsPrivate({}, { private: true }), false);
+});
+
+test('shouldSkipAsPrivate is true for a brand-new package introduced as private in this PR', () => {
+  // A package with no base-ref history (basePkgJson undefined) has never been published —
+  // matches this repo's own storybook-shared, which is private with no release history.
+  // Must not be confused with the escape-hatch case above, which requires an existing
+  // public package at base.
+  assert.equal(shouldSkipAsPrivate(undefined, { private: true }), true);
 });
 
 test('shouldSkipAsPrivate is false when base was private but the PR makes the package public', () => {
