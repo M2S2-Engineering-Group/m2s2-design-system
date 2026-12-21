@@ -51,7 +51,7 @@
     "@angular-devkit/build-angular": "^22.3.2",
     "@angular/build": "^22.3.1",
     "@angular/cli": "^22.3.2",
-    "@angular/compiler-cli": "^22.3.3",
+    "@angular/compiler-cli": "^22.3.4",
     "@storybook/addon-docs": "^10.6.11",
     "@storybook/angular": "^10.6.11",
     "@testing-library/angular": "^19.7.0",
