@@ -34,10 +34,11 @@ export function parsePackageJson(content) {
   return JSON.parse(content);
 }
 
-export function shouldSkipAsPrivate(basePkgJson) {
-  // Only ever receives the package.json as it was at the merge-base — a PR cannot
-  // exempt itself from this check by flipping `private: true` on in its own diff.
-  return basePkgJson?.private === true;
+export function shouldSkipAsPrivate(basePkgJson, headPkgJson) {
+  // Requires private on BOTH sides: a PR can't dodge the check by flipping
+  // `private: true` on, and a package becoming public in this PR must still be
+  // evaluated rather than grandfathered in as exempt.
+  return basePkgJson?.private === true && headPkgJson?.private === true;
 }
 
 function readPackageJsonAt(ref, path) {
@@ -65,9 +66,9 @@ function run() {
   const changed = [];
   for (const path of packagePaths) {
     const basePkg = readPackageJsonAt(mergeBase, path);
-    if (shouldSkipAsPrivate(basePkg)) continue;
-
     const headPkg = readPackageJsonAt(HEAD_SHA, path);
+    if (shouldSkipAsPrivate(basePkg, headPkg)) continue;
+
     if (depsChanged(basePkg, headPkg)) {
       changed.push(headPkg?.name ?? path);
     }

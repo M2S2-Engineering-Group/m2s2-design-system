@@ -65,12 +65,16 @@ test('parsePackageJson throws on invalid JSON content, rather than silently trea
   assert.throws(() => parsePackageJson('not valid json'));
 });
 
-test('shouldSkipAsPrivate is true only when the package was already private at the base ref', () => {
-  assert.equal(shouldSkipAsPrivate({ private: true }), true);
+test('shouldSkipAsPrivate is true only when both base and head are private', () => {
+  assert.equal(shouldSkipAsPrivate({ private: true }, { private: true }), true);
 });
 
-test('shouldSkipAsPrivate is false for a package that was not private at the base ref, even if head makes it private', () => {
-  // The PR itself cannot flip this: shouldSkipAsPrivate only ever receives the base-ref package.json.
-  assert.equal(shouldSkipAsPrivate({ private: false }), false);
-  assert.equal(shouldSkipAsPrivate(undefined), false);
+test('shouldSkipAsPrivate is false when base was not private, even if the PR makes head private', () => {
+  assert.equal(shouldSkipAsPrivate({ private: false }, { private: true }), false);
+  assert.equal(shouldSkipAsPrivate(undefined, { private: true }), false);
+});
+
+test('shouldSkipAsPrivate is false when base was private but the PR makes the package public', () => {
+  // A package becoming public in this very PR must still be evaluated, not grandfathered in as exempt.
+  assert.equal(shouldSkipAsPrivate({ private: true }, { private: false }), false);
 });
