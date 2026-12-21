@@ -5,14 +5,32 @@ on:
     branches: [main]
     types: [opened, synchronize, reopened, edited]
 
+permissions:
+  contents: read
+
 jobs:
   guard:
     name: guard
     runs-on: ubuntu-latest
     steps:
+      # Check out the PR's BASE ref, not the default merge ref — this is deliberate.
+      # A PR can edit release-guard.mjs in its own diff; if the workflow ran that
+      # edited copy, a malicious PR could neuter the check it's being evaluated by.
+      # Checking out base.sha means the code that executes is always the trusted,
+      # already-merged version, immune to anything the PR itself changed.
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0
+          persist-credentials: false
+
+      # The script's own diff logic (merge-base, `git show <ref>:path`) needs the
+      # PR's head commit to be a reachable object locally — checking out base alone
+      # doesn't fetch it, so fetch it explicitly.
+      - name: Fetch PR head commit
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git fetch origin "$HEAD_SHA"
 
       - uses: actions/setup-node@v4
         with:

@@ -1,7 +1,13 @@
 // .github/scripts/release-guard.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeDeps, depsChanged, titleSatisfiesRelease } from './release-guard.mjs';
+import {
+  normalizeDeps,
+  depsChanged,
+  titleSatisfiesRelease,
+  parsePackageJson,
+  shouldSkipAsPrivate,
+} from './release-guard.mjs';
 
 test('normalizeDeps merges dependencies and peerDependencies, sorted', () => {
   const pkg = { peerDependencies: { b: '2.0.0' }, dependencies: { a: '1.0.0' } };
@@ -44,4 +50,27 @@ test('titleSatisfiesRelease accepts fix/feat/perf with optional scope', () => {
 test('titleSatisfiesRelease rejects chore and other types', () => {
   assert.equal(titleSatisfiesRelease('chore(deps): bump chart.js'), false);
   assert.equal(titleSatisfiesRelease('docs: update readme'), false);
+});
+
+test('parsePackageJson returns undefined for empty content', () => {
+  assert.equal(parsePackageJson(''), undefined);
+  assert.equal(parsePackageJson(undefined), undefined);
+});
+
+test('parsePackageJson parses valid JSON content', () => {
+  assert.deepEqual(parsePackageJson('{"dependencies":{"a":"1.0.0"}}'), { dependencies: { a: '1.0.0' } });
+});
+
+test('parsePackageJson throws on invalid JSON content, rather than silently treating it as no deps', () => {
+  assert.throws(() => parsePackageJson('not valid json'));
+});
+
+test('shouldSkipAsPrivate is true only when the package was already private at the base ref', () => {
+  assert.equal(shouldSkipAsPrivate({ private: true }), true);
+});
+
+test('shouldSkipAsPrivate is false for a package that was not private at the base ref, even if head makes it private', () => {
+  // The PR itself cannot flip this: shouldSkipAsPrivate only ever receives the base-ref package.json.
+  assert.equal(shouldSkipAsPrivate({ private: false }), false);
+  assert.equal(shouldSkipAsPrivate(undefined), false);
 });

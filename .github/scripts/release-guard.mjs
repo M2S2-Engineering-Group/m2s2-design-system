@@ -27,14 +27,28 @@ export function titleSatisfiesRelease(title) {
   return RELEASE_TITLE_RE.test(title);
 }
 
+export function parsePackageJson(content) {
+  if (content === undefined || !content.trim()) return undefined;
+  // Intentionally not caught here: invalid JSON is a hard failure (the script should
+  // crash with a non-zero exit), not silently treated as "no deps changed".
+  return JSON.parse(content);
+}
+
+export function shouldSkipAsPrivate(basePkgJson) {
+  // Only ever receives the package.json as it was at the merge-base — a PR cannot
+  // exempt itself from this check by flipping `private: true` on in its own diff.
+  return basePkgJson?.private === true;
+}
+
 function readPackageJsonAt(ref, path) {
+  let content;
   try {
-    const content = execFileSync('git', ['show', `${ref}:${path}`], { encoding: 'utf8' });
-    if (!content.trim()) return undefined;
-    return JSON.parse(content);
+    content = execFileSync('git', ['show', `${ref}:${path}`], { encoding: 'utf8' });
   } catch {
+    // git show fails when the path doesn't exist at this ref — treat as no deps.
     return undefined;
   }
+  return parsePackageJson(content);
 }
 
 function run() {
@@ -50,10 +64,10 @@ function run() {
 
   const changed = [];
   for (const path of packagePaths) {
-    const headPkg = readPackageJsonAt(HEAD_SHA, path);
-    if (headPkg?.private === true) continue;
-
     const basePkg = readPackageJsonAt(mergeBase, path);
+    if (shouldSkipAsPrivate(basePkg)) continue;
+
+    const headPkg = readPackageJsonAt(HEAD_SHA, path);
     if (depsChanged(basePkg, headPkg)) {
       changed.push(headPkg?.name ?? path);
     }
