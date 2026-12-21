@@ -54,7 +54,7 @@
     "@angular/compiler-cli": "^22.3.3",
     "@storybook/addon-docs": "^10.6.10",
     "@storybook/angular": "^10.6.10",
-    "@testing-library/angular": "^19.6.0",
+    "@testing-library/angular": "^19.7.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/user-event": "^14.6.15",
     "@types/jest": "^30.0.0",
