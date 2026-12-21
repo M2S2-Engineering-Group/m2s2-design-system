@@ -4,6 +4,13 @@ All notable changes to the shared utility functions are documented here.
 
 Breaking changes are marked with ⚠️. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 
+## @m2s2/utils [1.2.4](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/utils@1.2.3...@m2s2/utils@1.2.4) (2026-12-21)
+
+
+### Bug Fixes
+
+* **utils:** add package readme ([d375bbe](https://github.com/M2S2-Engineering-Group/m2s2-design-system/commit/d375bbeab84025aedbdc890fa12c0232903dd93b))
+
 ## @m2s2/utils [1.2.3](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/utils@1.2.2...@m2s2/utils@1.2.3) (2026-08-16)
 
 

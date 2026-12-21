@@ -1,0 +1,52 @@
+name: Release Guard
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    steps:
+      # pull_request_target (not pull_request) is deliberate: GitHub always runs
+      # this trigger type using the BASE branch's copy of this workflow YAML, so a
+      # PR cannot rewrite this file (change the checkout ref, delete the guard step,
+      # etc.) to neuter the check it's being evaluated by. Plain `pull_request` reads
+      # the workflow definition from the PR's own ref, which would still be
+      # attacker-controlled even with the checkout-ref pin below.
+      #
+      # Checking out base.sha (on top of that trusted workflow definition) means the
+      # release-guard.mjs that actually executes is always the trusted, already-
+      # merged version too — immune to a PR editing that file in its own diff. The
+      # script only ever reads the PR head's file CONTENT via `git show <sha>:path`
+      # (plain data, never executed code) — it never checks out or runs anything
+      # from the PR's head ref.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Checking out base alone doesn't fetch the PR's head commit as a local
+      # object — fetch it explicitly so the script's `git show <head_sha>:path`
+      # calls can read its content.
+      - name: Fetch PR head commit
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git fetch origin "$HEAD_SHA"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check release-needed packages against PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node .github/scripts/release-guard.mjs
