@@ -83,6 +83,17 @@ publishes independently. A release here fires a `repository_dispatch` to
 `m2s2-platform`'s `deps-sync.yml`, which bumps and auto-commits the
 consumed `@m2s2/*` versions there.
 
+A package only releases when a commit touches `packages/<name>/` and its type
+is `feat`, `fix` or `perf`. For dependency changes:
+
+- Changes `dependencies` or `peerDependencies` in any `packages/*/package.json`:
+  use `fix(deps): ...`, including batch commits.
+- Changes only `devDependencies`: use `chore(deps-dev): ...`.
+- Changes only the root `package.json`, `overrides` or the lockfile: never
+  releases, whatever the type. Root overrides don't reach consumers.
+
+Never edit a package's `version` by hand. The release job sets it and publishes.
+
 ## Known gotchas (hard-won this session, don't re-discover them)
 
 - **Never pipe `nvm use`** — see m2s2-platform's CLAUDE.md, same issue, same
