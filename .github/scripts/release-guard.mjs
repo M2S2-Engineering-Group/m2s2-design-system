@@ -2,10 +2,13 @@
 import { execFileSync } from 'node:child_process';
 
 export function normalizeDeps(pkgJson) {
-  const merged = {
-    ...(pkgJson?.dependencies ?? {}),
-    ...(pkgJson?.peerDependencies ?? {}),
-  };
+  const merged = {};
+  for (const [name, version] of Object.entries(pkgJson?.dependencies ?? {})) {
+    merged[`dep:${name}`] = version;
+  }
+  for (const [name, version] of Object.entries(pkgJson?.peerDependencies ?? {})) {
+    merged[`peer:${name}`] = version;
+  }
   return Object.keys(merged)
     .sort()
     .reduce((acc, key) => {

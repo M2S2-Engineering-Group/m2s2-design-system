@@ -5,7 +5,13 @@ import { normalizeDeps, depsChanged, titleSatisfiesRelease } from './release-gua
 
 test('normalizeDeps merges dependencies and peerDependencies, sorted', () => {
   const pkg = { peerDependencies: { b: '2.0.0' }, dependencies: { a: '1.0.0' } };
-  assert.deepEqual(Object.keys(normalizeDeps(pkg)), ['a', 'b']);
+  assert.deepEqual(Object.keys(normalizeDeps(pkg)), ['dep:a', 'peer:b']);
+});
+
+test('depsChanged detects a dependencies change even when the same package name also appears unchanged in peerDependencies', () => {
+  const base = { dependencies: { shared: '1.0.0' }, peerDependencies: { shared: '2.0.0' } };
+  const head = { dependencies: { shared: '1.0.1' }, peerDependencies: { shared: '2.0.0' } };
+  assert.equal(depsChanged(base, head), true);
 });
 
 test('normalizeDeps treats a missing package.json as no deps', () => {
