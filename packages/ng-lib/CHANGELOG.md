@@ -4,6 +4,18 @@ All notable changes to the Angular component library are documented here.
 
 Breaking changes are marked with ⚠️. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 
+## @m2s2/ng-lib [3.0.2](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/ng-lib@3.0.1...@m2s2/ng-lib@3.0.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump chart.js from 4.6.3 to 4.6.4 ([#261](https://github.com/M2S2-Engineering-Group/m2s2-design-system/issues/261)) ([1d57cf2](https://github.com/M2S2-Engineering-Group/m2s2-design-system/commit/1d57cf26004e60f2514805676afe061dfe2a6e19))
+
+
+### Dependencies
+
+* **@m2s2/utils:** upgraded to 1.2.5
+
 ## @m2s2/ng-lib [3.0.1](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/ng-lib@3.0.0...@m2s2/ng-lib@3.0.1) (2026-12-21)
 
 
