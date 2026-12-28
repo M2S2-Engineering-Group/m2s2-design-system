@@ -4,6 +4,19 @@ All notable changes to the React component library are documented here.
 
 Breaking changes are marked with ⚠️. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 
+## @m2s2/react-lib [2.12.3](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/react-lib@2.12.2...@m2s2/react-lib@2.12.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump @radix-ui/react-dialog from 1.3.5 to 1.3.6 ([#256](https://github.com/M2S2-Engineering-Group/m2s2-design-system/issues/256)) ([1483a9b](https://github.com/M2S2-Engineering-Group/m2s2-design-system/commit/1483a9be29d89affc336a458c9d303422a53c821))
+* **deps:** bump chart.js from 4.6.3 to 4.6.4 ([#261](https://github.com/M2S2-Engineering-Group/m2s2-design-system/issues/261)) ([1d57cf2](https://github.com/M2S2-Engineering-Group/m2s2-design-system/commit/1d57cf26004e60f2514805676afe061dfe2a6e19))
+
+
+### Dependencies
+
+* **@m2s2/utils:** upgraded to 1.2.5
+
 ## @m2s2/react-lib [2.12.2](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/react-lib@2.12.1...@m2s2/react-lib@2.12.2) (2026-12-28)
 
 
