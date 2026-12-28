@@ -63,7 +63,7 @@
     "@storybook/addon-docs": "^10.6.11",
     "@storybook/vue3-vite": "^10.6.11",
     "@types/jest-axe": "^3.5.9",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-v8": "^4.1.12",
     "@vue/test-utils": "^2.6.0",
     "axe-core": "^4.14.1",
