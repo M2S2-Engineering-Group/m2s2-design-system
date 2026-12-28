@@ -4,6 +4,20 @@ All notable changes to the React component library are documented here.
 
 Breaking changes are marked with ⚠️. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 
+## @m2s2/react-lib [2.12.2](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/react-lib@2.12.1...@m2s2/react-lib@2.12.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump @radix-ui/react-visually-hidden from 1.2.16 to 1.2.17 ([#254](https://github.com/M2S2-Engineering-Group/m2s2-design-system/issues/254)) ([027cc63](https://github.com/M2S2-Engineering-Group/m2s2-design-system/commit/027cc63ace43cb80e0df53f8f91be9f9dfed8748))
+
+## @m2s2/react-lib [2.12.1](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/react-lib@2.12.0...@m2s2/react-lib@2.12.1) (2026-12-21)
+
+
+### Dependencies
+
+* **@m2s2/utils:** upgraded to 1.2.4
+
 # @m2s2/react-lib [2.12.0](https://github.com/M2S2-Engineering-Group/m2s2-design-system/compare/@m2s2/react-lib@2.11.0...@m2s2/react-lib@2.12.0) (2026-08-24)
 
 
